@@ -101,7 +101,7 @@ for label, url, epg in [("Custom", None, None)] + SOURCES:
     for c in chans:
         if url and non_english(c, label, fixes): continue
         if url:
-            c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" else "TV")
+            c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" or c["name"].startswith("[") or get_attr(c["info"], "group-title").startswith("[") else "TV")
         if not apply(c, fixes):
             continue
         tid = get_attr(c["info"], "tvg-id")
