@@ -110,13 +110,13 @@ for label, url, epg in [("Custom", None, None)] + SOURCES:
         seen.update((key, c["url"]))
         tid = get_attr(c["info"], "tvg-id")
         if tid: ids.add(tid)
-        out += [c["info"], *c["extra"], c["url"]]
+        out.append((c["name"].lower(), "\n".join([re.sub(r' tvg-chno="[^"]*"', "", c["info"]), *c["extra"], c["url"]])))
         count += 1
     print(f"{label}: {count} channels")
     if epg: epgs.append((label, epg, ids))
 
 os.makedirs("out", exist_ok=True)
-open("out/playlist.m3u8", "w", encoding="utf-8").write("\n".join(out) + "\n")
+open("out/playlist.m3u8", "w", encoding="utf-8").write("\n".join(out[:1] + [t for _, t in sorted(out[1:])]) + "\n")
 
 channels, programmes, done = [], [], set()
 for label, url, ids in epgs:
