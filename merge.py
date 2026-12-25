@@ -102,7 +102,7 @@ for label, url, epg in [("Custom", None, None)] + SOURCES:
     for c in chans:
         if url and non_english(c, label, fixes): continue
         if url:
-            c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" or c["name"].startswith("[") or get_attr(c["info"], "group-title").startswith(("[", "Live Event")) else "TV")
+            c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" or c["name"].startswith("[") or get_attr(c["info"], "group-title").startswith(("[", "Live Event")) else "Music" if re.search(r"stingray|vevo|music", c["name"] + " " + get_attr(c["info"], "group-title"), re.I) else "TV")
         if not apply(c, fixes):
             continue
         key = re.sub(r"[^\w+]", "", c["name"].lower()) or c["name"]
