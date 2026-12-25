@@ -1,0 +1,7 @@
+# One fix per line, separated by " | ". Use the channel name as shown in the player.
+# remove | Channel Name
+# url    | Channel Name | http://new-stream-url
+# name   | Channel Name | New Name
+# group  | Channel Name | New Group
+# logo   | Channel Name | http://logo-url
+# id     | Channel Name | epg-id
