@@ -9,7 +9,7 @@ M = "https://github.com/matthuisman/i.mjh.nz/raw/refs/heads/master/"
 SOURCES = [
     ("Events",  D + "events.m3u8", None),
     ("TV",      D + "TV.m3u8", D + "TV.xml"),
-    ("Pluto",   "https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_all.m3u", M + "PlutoTV/all.xml.gz"),
+    ("Pluto",   "https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_us.m3u", M + "PlutoTV/all.xml.gz"),
     ("Tubi",    B + "tubi_all.m3u", B + "tubi_epg.xml"),
     ("Samsung", B + "samsungtvplus_us.m3u", M + "SamsungTVPlus/us.xml.gz"),
     ("Roku",    B + "roku_all.m3u", M + "Roku/all.xml.gz"),
@@ -99,8 +99,7 @@ for label, url, epg in [("Custom", None, None)] + SOURCES:
     ids, count = set(), 0
     for c in chans:
         if url:
-            group = get_attr(c["info"], "group-title")
-            c["info"] = set_attr(c["info"], "group-title", f"{label} | {group}" if group else label)
+            c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" else "TV")
         if not apply(c, fixes):
             continue
         tid = get_attr(c["info"], "tvg-id")
