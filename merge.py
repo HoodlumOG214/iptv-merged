@@ -91,6 +91,7 @@ custom = []
 if os.path.exists("custom.m3u"):
     custom = list(parse(open("custom.m3u", encoding="utf-8").read()))
 
+seen = set()
 for label, url, epg in [("Custom", None, None)] + SOURCES:
     if url:
         data = fetch(url)
@@ -104,6 +105,9 @@ for label, url, epg in [("Custom", None, None)] + SOURCES:
             c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" or c["name"].startswith("[") or get_attr(c["info"], "group-title").startswith("[") else "TV")
         if not apply(c, fixes):
             continue
+        key = re.sub(r"[^\w+]", "", c["name"].lower()) or c["name"]
+        if key in seen or c["url"] in seen: continue
+        seen.update((key, c["url"]))
         tid = get_attr(c["info"], "tvg-id")
         if tid: ids.add(tid)
         out += [c["info"], *c["extra"], c["url"]]
