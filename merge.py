@@ -1,3 +1,4 @@
+from english import non_english
 import gzip, io, os, re, time, urllib.request
 import xml.etree.ElementTree as ET
 
@@ -98,6 +99,7 @@ for label, url, epg in [("Custom", None, None)] + SOURCES:
         chans = custom
     ids, count = set(), 0
     for c in chans:
+        if url and non_english(c, label, fixes): continue
         if url:
             c["info"] = set_attr(c["info"], "group-title", "Live Events" if label == "Events" else "TV")
         if not apply(c, fixes):
